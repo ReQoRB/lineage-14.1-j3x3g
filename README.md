@@ -31,11 +31,6 @@ repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
 git clone https://github.com/ReQoRB/lineage-14.1-j3x3g.git /tmp/lineage-14.1-j3x3g
 /tmp/lineage-14.1-j3x3g/apply-patches.sh "$PWD"
 
-export LOCALVERSION=""
-export KBUILD_BUILD_VERSION="1"
-export KBUILD_BUILD_USER="reqo"
-export KBUILD_BUILD_HOST="ubuntu"
-
 source build/envsetup.sh
 lunch lineage_j3x3g-userdebug
 mka bacon
