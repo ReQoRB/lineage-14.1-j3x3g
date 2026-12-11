@@ -1,7 +1,11 @@
 <div align="center">
   <img src="https://i.imgur.com/k5tUT1V.png" alt="LineageOS" width="240" />
   <h3>LineageOS 14.1 • Samsung Galaxy J3 (2016) 3G</h3>
-  <p>Android 7.1.2 • Linux 3.10.65 • SELinux Enforcing</p>
+  <p align="center">
+  <code>Android 7.1.2</code> &bull;
+  <code>Linux 3.10.65</code> &bull;
+  <code>SELinux Enforcing</code>
+</p>
 </div>
 
 ### Source Repositories (`lineage-14.1`)
