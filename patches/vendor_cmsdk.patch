@@ -1,0 +1,379 @@
+diff --git a/Android.mk b/Android.mk
+index dc2b714..a76ad5c 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -139,6 +139,8 @@ cm_framework_res_R_stamp := \
+ $(full_classes_compiled_jar): $(cm_framework_res_R_stamp)
+ $(built_dex_intermediate): $(cm_framework_res_R_stamp)
+ $(full_target): $(cm_framework_built) $(gen)
++LOCAL_STATIC_JAVA_LIBRARIES += android-support-v7-preference
++LOCAL_STATIC_JAVA_LIBRARIES += android-support-v7-recyclerview android-support-v14-preference
+ include $(BUILD_STATIC_JAVA_LIBRARY)
+ 
+ # the sdk as an aar for publish, not built as part of full target
+@@ -162,7 +164,9 @@ LOCAL_JAR_EXCLUDE_PACKAGES := $(cmsdk_exclude_files)
+ LOCAL_JAR_EXCLUDE_FILES := none
+ 
+ LOCAL_STATIC_JAVA_LIBRARIES := org.cyanogenmod.platform.sdk
++LOCAL_STATIC_JAVA_LIBRARIES += android-support-v7-preference
+ 
++LOCAL_STATIC_JAVA_LIBRARIES += android-support-v7-recyclerview android-support-v14-preference
+ include $(BUILD_STATIC_JAVA_LIBRARY)
+ $(LOCAL_MODULE) : $(built_aar)
+ 
+@@ -197,6 +201,8 @@ LOCAL_JAVA_LIBRARIES := \
+     $(cmsdk_LOCAL_JAVA_LIBRARIES)
+ 
+ $(full_target): $(cm_framework_built) $(gen)
++LOCAL_STATIC_JAVA_LIBRARIES += android-support-v7-preference
++LOCAL_STATIC_JAVA_LIBRARIES += android-support-v7-recyclerview android-support-v14-preference
+ include $(BUILD_STATIC_JAVA_LIBRARY)
+ 
+ 
+@@ -247,7 +253,9 @@ LOCAL_DROIDDOC_OPTIONS:= \
+         -nodocs
+ 
+ LOCAL_UNINSTALLABLE_MODULE := true
++LOCAL_JAVA_LIBRARIES += android-support-v7-preference
+ 
++LOCAL_JAVA_LIBRARIES += android-support-v4 android-support-v7-appcompat android-support-v7-recyclerview android-support-v14-preference
+ include $(BUILD_DROIDDOC)
+ 
+ # $(gen), i.e. framework.aidl, is also needed while building against the current stub.
+@@ -293,6 +301,8 @@ LOCAL_DROIDDOC_OPTIONS := \
+         -since $(CM_SRC_API_DIR)/7.txt 7
+ 
+ $(full_target): $(cm_framework_built) $(gen)
++LOCAL_JAVA_LIBRARIES += android-support-v7-preference
++LOCAL_JAVA_LIBRARIES += android-support-v4 android-support-v7-appcompat android-support-v7-recyclerview android-support-v14-preference
+ include $(BUILD_DROIDDOC)
+ 
+ include $(call first-makefiles-under,$(LOCAL_PATH))
+diff --git a/api/cm_current.txt b/api/cm_current.txt
+index 12de39b..3578944 100644
+--- a/api/cm_current.txt
++++ b/api/cm_current.txt
+@@ -464,7 +464,6 @@ package cyanogenmod.hardware {
+     method public deprecated int getDisplayGammaCalibrationMax();
+     method public deprecated int getDisplayGammaCalibrationMin();
+     method public cyanogenmod.hardware.DisplayMode[] getDisplayModes();
+-    method public cyanogenmod.hardware.TouchscreenGesture[] getTouchscreenGestures();
+     method public static cyanogenmod.hardware.CMHardwareManager getInstance(android.content.Context);
+     method public java.lang.String getLtoDestination();
+     method public long getLtoDownloadInterval();
+@@ -475,6 +474,7 @@ package cyanogenmod.hardware {
+     method public java.lang.String getSerialNumber();
+     method public int getSupportedFeatures();
+     method public int getThermalState();
++    method public cyanogenmod.hardware.TouchscreenGesture[] getTouchscreenGestures();
+     method public java.lang.String getUniqueDeviceId();
+     method public int getVibratorDefaultIntensity();
+     method public int getVibratorIntensity();
+@@ -516,8 +516,8 @@ package cyanogenmod.hardware {
+     field public static final int FEATURE_SUNLIGHT_ENHANCEMENT = 256; // 0x100
+     field public static final deprecated int FEATURE_TAP_TO_WAKE = 512; // 0x200
+     field public static final int FEATURE_THERMAL_MONITOR = 32768; // 0x8000
+-    field public static final int FEATURE_TOUCH_HOVERING = 2048; // 0x800
+     field public static final int FEATURE_TOUCHSCREEN_GESTURES = 524288; // 0x80000
++    field public static final int FEATURE_TOUCH_HOVERING = 2048; // 0x800
+     field public static final int FEATURE_UNIQUE_DEVICE_ID = 65536; // 0x10000
+     field public static final int FEATURE_VIBRATOR = 1024; // 0x400
+   }
+@@ -546,15 +546,6 @@ package cyanogenmod.hardware {
+     method public void writeToParcel(android.os.Parcel, int);
+   }
+ 
+-  public class TouchscreenGesture implements android.os.Parcelable {
+-    ctor public TouchscreenGesture(int, java.lang.String, int);
+-    method public int describeContents();
+-    method public void writeToParcel(android.os.Parcel, int);
+-    field public final int id;
+-    field public final java.lang.String name;
+-    field public final int keycode;
+-  }
+-
+   public abstract interface IThermalListenerCallback implements android.os.IInterface {
+     method public abstract void onThermalChanged(int) throws android.os.RemoteException;
+   }
+@@ -645,6 +636,15 @@ package cyanogenmod.hardware {
+     field public static final int STATE_WARM_RISING = 2; // 0x2
+   }
+ 
++  public class TouchscreenGesture implements android.os.Parcelable {
++    ctor public TouchscreenGesture(int, java.lang.String, int);
++    method public int describeContents();
++    method public void writeToParcel(android.os.Parcel, int);
++    field public final int id;
++    field public final int keycode;
++    field public final java.lang.String name;
++  }
++
+ }
+ 
+ package cyanogenmod.media {
+@@ -833,63 +833,42 @@ package cyanogenmod.preference {
+     ctor public CMGlobalSettingSwitchPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public CMGlobalSettingSwitchPreference(android.content.Context, android.util.AttributeSet);
+     ctor public CMGlobalSettingSwitchPreference(android.content.Context);
+-    method protected boolean getPersistedBoolean(boolean);
+-    method protected boolean isPersisted();
+-    method protected boolean persistBoolean(boolean);
+   }
+ 
+   public class CMSecureSettingListPreference extends cyanogenmod.preference.SelfRemovingListPreference {
+     ctor public CMSecureSettingListPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public CMSecureSettingListPreference(android.content.Context, android.util.AttributeSet);
+     method public int getIntValue(int);
+-    method protected java.lang.String getPersistedString(java.lang.String);
+-    method protected boolean isPersisted();
+-    method protected boolean persistString(java.lang.String);
+   }
+ 
+   public class CMSecureSettingSwitchPreference extends cyanogenmod.preference.SelfRemovingSwitchPreference {
+     ctor public CMSecureSettingSwitchPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public CMSecureSettingSwitchPreference(android.content.Context, android.util.AttributeSet);
+     ctor public CMSecureSettingSwitchPreference(android.content.Context);
+-    method protected boolean getPersistedBoolean(boolean);
+-    method protected boolean isPersisted();
+-    method protected boolean persistBoolean(boolean);
+   }
+ 
+   public class CMSystemSettingDropDownPreference extends cyanogenmod.preference.SelfRemovingDropDownPreference {
+     ctor public CMSystemSettingDropDownPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public CMSystemSettingDropDownPreference(android.content.Context, android.util.AttributeSet);
+     method public int getIntValue(int);
+-    method protected java.lang.String getPersistedString(java.lang.String);
+-    method protected boolean isPersisted();
+-    method protected boolean persistString(java.lang.String);
+   }
+ 
+   public class CMSystemSettingListPreference extends cyanogenmod.preference.SelfRemovingListPreference {
+     ctor public CMSystemSettingListPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public CMSystemSettingListPreference(android.content.Context, android.util.AttributeSet);
+     method public int getIntValue(int);
+-    method protected java.lang.String getPersistedString(java.lang.String);
+-    method protected boolean isPersisted();
+-    method protected boolean persistString(java.lang.String);
+   }
+ 
+   public class CMSystemSettingSwitchPreference extends cyanogenmod.preference.SelfRemovingSwitchPreference {
+     ctor public CMSystemSettingSwitchPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public CMSystemSettingSwitchPreference(android.content.Context, android.util.AttributeSet);
+     ctor public CMSystemSettingSwitchPreference(android.content.Context);
+-    method protected boolean getPersistedBoolean(boolean);
+-    method protected boolean isPersisted();
+-    method protected boolean persistBoolean(boolean);
+   }
+ 
+   public class GlobalSettingSwitchPreference extends cyanogenmod.preference.SelfRemovingSwitchPreference {
+     ctor public GlobalSettingSwitchPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public GlobalSettingSwitchPreference(android.content.Context, android.util.AttributeSet);
+     ctor public GlobalSettingSwitchPreference(android.content.Context);
+-    method protected boolean getPersistedBoolean(boolean);
+-    method protected boolean isPersisted();
+-    method protected boolean persistBoolean(boolean);
+   }
+ 
+   public class RemotePreference extends cyanogenmod.preference.SelfRemovingPreference {
+@@ -898,8 +877,6 @@ package cyanogenmod.preference {
+     ctor public RemotePreference(android.content.Context, android.util.AttributeSet);
+     method public android.content.Intent getReceiverIntent();
+     method protected java.lang.String getRemoteKey(android.os.Bundle);
+-    method public void onAttached();
+-    method public void onDetached();
+     method public void onRemoteUpdated(android.os.Bundle);
+     field public static final java.lang.String ACTION_REFRESH_PREFERENCE = "cyanogenmod.intent.action.REFRESH_PREFERENCE";
+     field public static final java.lang.String ACTION_UPDATE_PREFERENCE = "cyanogenmod.intent.action.UPDATE_PREFERENCE";
+@@ -923,45 +900,38 @@ package cyanogenmod.preference {
+     ctor public SecureSettingSwitchPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public SecureSettingSwitchPreference(android.content.Context, android.util.AttributeSet);
+     ctor public SecureSettingSwitchPreference(android.content.Context);
+-    method protected boolean getPersistedBoolean(boolean);
+-    method protected boolean isPersisted();
+-    method protected boolean persistBoolean(boolean);
+   }
+ 
+-  public class SelfRemovingDropDownPreference extends DropDownPreference {
++  public class SelfRemovingDropDownPreference extends android.support.v7.preference.DropDownPreference {
+     ctor public SelfRemovingDropDownPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public SelfRemovingDropDownPreference(android.content.Context, android.util.AttributeSet);
+     ctor public SelfRemovingDropDownPreference(android.content.Context);
+     method public boolean isAvailable();
+-    method public void onBindViewHolder(PreferenceViewHolder);
+     method public void setAvailable(boolean);
+   }
+ 
+-  public class SelfRemovingListPreference extends ListPreference {
++  public class SelfRemovingListPreference extends android.support.v7.preference.ListPreference {
+     ctor public SelfRemovingListPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public SelfRemovingListPreference(android.content.Context, android.util.AttributeSet);
+     ctor public SelfRemovingListPreference(android.content.Context);
+     method public boolean isAvailable();
+-    method public void onBindViewHolder(PreferenceViewHolder);
+     method public void setAvailable(boolean);
+   }
+ 
+-  public class SelfRemovingPreference extends Preference {
++  public class SelfRemovingPreference extends android.support.v7.preference.Preference {
+     ctor public SelfRemovingPreference(android.content.Context, android.util.AttributeSet, int, int);
+     ctor public SelfRemovingPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public SelfRemovingPreference(android.content.Context, android.util.AttributeSet);
+     ctor public SelfRemovingPreference(android.content.Context);
+     method public boolean isAvailable();
+-    method public void onBindViewHolder(PreferenceViewHolder);
+     method public void setAvailable(boolean);
+   }
+ 
+-  public class SelfRemovingSwitchPreference extends SwitchPreference {
++  public class SelfRemovingSwitchPreference extends android.support.v14.preference.SwitchPreference {
+     ctor public SelfRemovingSwitchPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public SelfRemovingSwitchPreference(android.content.Context, android.util.AttributeSet);
+     ctor public SelfRemovingSwitchPreference(android.content.Context);
+     method public boolean isAvailable();
+-    method public void onBindViewHolder(PreferenceViewHolder);
+     method public void setAvailable(boolean);
+   }
+ 
+@@ -985,9 +955,6 @@ package cyanogenmod.preference {
+     ctor public SystemSettingSwitchPreference(android.content.Context, android.util.AttributeSet, int);
+     ctor public SystemSettingSwitchPreference(android.content.Context, android.util.AttributeSet);
+     ctor public SystemSettingSwitchPreference(android.content.Context);
+-    method protected boolean getPersistedBoolean(boolean);
+-    method protected boolean isPersisted();
+-    method protected boolean persistBoolean(boolean);
+   }
+ 
+ }
+@@ -1233,7 +1200,6 @@ package cyanogenmod.providers {
+     field public static final java.lang.String STATUS_BAR_AM_PM = "status_bar_am_pm";
+     field public static final java.lang.String STATUS_BAR_BATTERY_STYLE = "status_bar_battery_style";
+     field public static final java.lang.String STATUS_BAR_BRIGHTNESS_CONTROL = "status_bar_brightness_control";
+-    field public static final java.lang.String SYSTEMUI_BURNIN_PROTECTION = "systemui_burnin_protection";
+     field public static final java.lang.String STATUS_BAR_CLOCK = "status_bar_clock";
+     field public static final java.lang.String STATUS_BAR_IME_SWITCHER = "status_bar_ime_switcher";
+     field public static final java.lang.String STATUS_BAR_NOTIF_COUNT = "status_bar_notif_count";
+@@ -1242,6 +1208,7 @@ package cyanogenmod.providers {
+     field public static final java.lang.String STATUS_BAR_SHOW_WEATHER = "status_bar_show_weather";
+     field public static final java.lang.String STYLUS_ICON_ENABLED = "stylus_icon_enabled";
+     field public static final java.lang.String SWAP_VOLUME_KEYS_ON_ROTATION = "swap_volume_keys_on_rotation";
++    field public static final java.lang.String SYSTEMUI_BURNIN_PROTECTION = "systemui_burnin_protection";
+     field public static final java.lang.String SYSTEM_PROFILES_ENABLED = "system_profiles_enabled";
+     field public static final java.lang.String SYS_PROP_CM_SETTING_VERSION = "sys.cm_settings_system_version";
+     field public static final java.lang.String T9_SEARCH_INPUT_LOCALE = "t9_search_input_locale";
+diff --git a/packages/CMSettingsProvider/Android.mk b/packages/CMSettingsProvider/Android.mk
+index 5891aae..6a70d14 100644
+--- a/packages/CMSettingsProvider/Android.mk
++++ b/packages/CMSettingsProvider/Android.mk
+@@ -27,7 +27,7 @@ LOCAL_PACKAGE_NAME := CMSettingsProvider
+ LOCAL_CERTIFICATE := platform
+ LOCAL_PRIVILEGED_MODULE := true
+ 
+-LOCAL_STATIC_JAVA_LIBRARIES := \
++LOCAL_STATIC_JAVA_LIBRARIES := android-support-v7-preference \
+     org.cyanogenmod.platform.internal
+ 
+ include $(BUILD_PACKAGE)
+diff --git a/packages/CMSettingsProvider/tests/Android.mk b/packages/CMSettingsProvider/tests/Android.mk
+index 813da15..cd2c9bf 100644
+--- a/packages/CMSettingsProvider/tests/Android.mk
++++ b/packages/CMSettingsProvider/tests/Android.mk
+@@ -29,7 +29,7 @@ LOCAL_JAVA_LIBRARIES := android.test.runner
+ LOCAL_PROGUARD_ENABLED := optimization shrinktests
+ LOCAL_PROGUARD_FLAG_FILES := proguard.flags
+ 
+-LOCAL_STATIC_JAVA_LIBRARIES := \
++LOCAL_STATIC_JAVA_LIBRARIES := android-support-v7-preference \
+     org.cyanogenmod.platform.internal
+ 
+ include $(BUILD_PACKAGE)
+diff --git a/samples/customtiles/Android.mk b/samples/customtiles/Android.mk
+index 98d5487..7515828 100644
+--- a/samples/customtiles/Android.mk
++++ b/samples/customtiles/Android.mk
+@@ -1,7 +1,7 @@
+ LOCAL_PATH:= $(call my-dir)
+ include $(CLEAR_VARS)
+ 
+-LOCAL_STATIC_JAVA_LIBRARIES := \
++LOCAL_STATIC_JAVA_LIBRARIES := android-support-v7-preference \
+     org.cyanogenmod.platform.sdk
+ 
+ LOCAL_SRC_FILES := $(call all-subdir-java-files)
+diff --git a/samples/externalviews/keyguardviewprovider/Android.mk b/samples/externalviews/keyguardviewprovider/Android.mk
+index 730e7bc..9474094 100644
+--- a/samples/externalviews/keyguardviewprovider/Android.mk
++++ b/samples/externalviews/keyguardviewprovider/Android.mk
+@@ -14,7 +14,7 @@
+ LOCAL_PATH:= $(call my-dir)
+ include $(CLEAR_VARS)
+ 
+-LOCAL_STATIC_JAVA_LIBRARIES := \
++LOCAL_STATIC_JAVA_LIBRARIES := android-support-v7-preference \
+     org.cyanogenmod.platform.sdk
+ 
+ LOCAL_SRC_FILES := $(call all-java-files-under, src/)
+diff --git a/samples/externalviews/setkeyguardviewprovider/Android.mk b/samples/externalviews/setkeyguardviewprovider/Android.mk
+index 8ed385a..edef67c 100644
+--- a/samples/externalviews/setkeyguardviewprovider/Android.mk
++++ b/samples/externalviews/setkeyguardviewprovider/Android.mk
+@@ -14,7 +14,7 @@
+ LOCAL_PATH:= $(call my-dir)
+ include $(CLEAR_VARS)
+ 
+-LOCAL_STATIC_JAVA_LIBRARIES := \
++LOCAL_STATIC_JAVA_LIBRARIES := android-support-v7-preference \
+     org.cyanogenmod.platform.internal
+ 
+ LOCAL_SRC_FILES := $(call all-java-files-under, src/)
+diff --git a/samples/externalviews/viewhost/Android.mk b/samples/externalviews/viewhost/Android.mk
+index 67e82a3..44510c7 100644
+--- a/samples/externalviews/viewhost/Android.mk
++++ b/samples/externalviews/viewhost/Android.mk
+@@ -14,7 +14,7 @@
+ LOCAL_PATH:= $(call my-dir)
+ include $(CLEAR_VARS)
+ 
+-LOCAL_STATIC_JAVA_LIBRARIES := \
++LOCAL_STATIC_JAVA_LIBRARIES := android-support-v7-preference \
+     org.cyanogenmod.platform.sdk
+ 
+ LOCAL_SRC_FILES := $(call all-java-files-under, src/)
+diff --git a/samples/externalviews/viewprovider/Android.mk b/samples/externalviews/viewprovider/Android.mk
+index dda3a6f..8f2707f 100644
+--- a/samples/externalviews/viewprovider/Android.mk
++++ b/samples/externalviews/viewprovider/Android.mk
+@@ -14,7 +14,7 @@
+ LOCAL_PATH:= $(call my-dir)
+ include $(CLEAR_VARS)
+ 
+-LOCAL_STATIC_JAVA_LIBRARIES := \
++LOCAL_STATIC_JAVA_LIBRARIES := android-support-v7-preference \
+     org.cyanogenmod.platform.sdk
+ 
+ LOCAL_SRC_FILES := $(call all-java-files-under, src/)
+diff --git a/samples/profiles/Android.mk b/samples/profiles/Android.mk
+index 1cdb0c2..2cfea71 100644
+--- a/samples/profiles/Android.mk
++++ b/samples/profiles/Android.mk
+@@ -1,7 +1,7 @@
+ LOCAL_PATH:= $(call my-dir)
+ include $(CLEAR_VARS)
+ 
+-LOCAL_STATIC_JAVA_LIBRARIES := \
++LOCAL_STATIC_JAVA_LIBRARIES := android-support-v7-preference \
+     org.cyanogenmod.platform.sdk
+ 
+ LOCAL_SRC_FILES := $(call all-subdir-java-files)
+diff --git a/tests/Android.mk b/tests/Android.mk
+index 5046bc4..c0be091 100644
+--- a/tests/Android.mk
++++ b/tests/Android.mk
+@@ -18,7 +18,7 @@ include $(CLEAR_VARS)
+ 
+ LOCAL_MODULE_TAGS := tests
+ 
+-LOCAL_STATIC_JAVA_LIBRARIES := \
++LOCAL_STATIC_JAVA_LIBRARIES := android-support-v7-preference \
+     org.cyanogenmod.platform.sdk \
+     android-support-test \
+     mockito-target

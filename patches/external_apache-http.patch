@@ -1,0 +1,26 @@
+diff --git a/Android.mk b/Android.mk
+index f44b4d4..8a7fa16 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -93,7 +93,7 @@ LOCAL_SRC_FILES += \
+     ../../frameworks/base/core/java/android/net/http/HttpResponseCache.java \
+     ../../frameworks/base/core/java/android/net/http/SslCertificate.java \
+     ../../frameworks/base/core/java/android/net/http/SslError.java \
+-
++# 
+ 
+ LOCAL_JAVA_LIBRARIES := $(apache_http_java_libs)
+ LOCAL_MODULE_CLASS := JAVA_LIBRARIES
+@@ -105,10 +105,11 @@ LOCAL_DROIDDOC_OPTIONS:= \
+     -stubpackages $(subst $(space),:,$(apache_http_packages)) \
+     -stubs $(TARGET_OUT_COMMON_INTERMEDIATES)/JAVA_LIBRARIES/org.apache.http.legacy_intermediates/src \
+     -nodocs
+-
++# 
+ LOCAL_SDK_VERSION := 21
+ LOCAL_UNINSTALLABLE_MODULE := true
+ LOCAL_MODULE := apache-http-stubs-gen
++LOCAL_JAVA_LIBRARIES += conscrypt core-oj core-libart framework bouncycastle okhttp
+ 
+ include $(BUILD_DROIDDOC)
+ apache_http_stubs_gen_stamp := $(full_target)

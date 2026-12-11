@@ -1,0 +1,10 @@
+diff --git a/Android.mk b/Android.mk
+index fa697a2..b90712f 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -46,3 +46,5 @@ include $(SAM_ROOT)/modemloader/Android.mk
+ include $(SAM_ROOT)/power/Android.mk
+ include $(SAM_ROOT)/ril/Android.mk
+ endif
++
++include $(call all-named-subdir-makefiles,liblights)

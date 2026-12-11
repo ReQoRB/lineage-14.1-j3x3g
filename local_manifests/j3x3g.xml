@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- LineageOS 14.1 Required Dependencies -->
+  <project path="external/busybox" name="LineageOS/android_external_busybox" revision="cm-14.1" />
+  <project path="external/stlport" name="LineageOS/android_external_stlport" revision="cm-14.1" />
+  <project path="packages/apps/SamsungServiceMode" name="LineageOS/android_packages_apps_SamsungServiceMode" revision="cm-14.1" />
+  <project path="hardware/samsung" name="LineageOS/android_hardware_samsung" revision="cm-14.1" />
+  <project path="external/sony/boringssl-compat" name="LineageOS/android_external_sony_boringssl-compat" revision="cm-14.1" />
+  <project path="bootable/recovery-twrp" name="omnirom/android_bootable_recovery" revision="android-7.1" />
+
+  <!-- Spreadtrum SC8830 / Sharkls Common & Vendor HALs -->
+  <project path="device/samsung/sharkls-common" name="ReQoRB/android_device_samsung_sharkls-common" revision="cm-14.1" />
+  <project path="vendor/samsung/common" name="djeman/android_vendor_samsung_common" revision="cm-14.1" />
+  <project path="vendor/sprd" name="ReQoRB/android_vendor_sprd" revision="cm-14.1" />
+
+  <!-- Samsung Galaxy J3 2016 3G (SM-J320H / j3x3g) Device, Kernel & Vendor -->
+  <project path="device/samsung/j3x3g" name="ReQoRB/android_device_samsung_j3x3g" revision="cm-14.1" />
+  <project path="vendor/samsung/j3x3g" name="ReQoRB/android_vendor_samsung_j3x3g" revision="cm-14.1" />
+  <project path="kernel/samsung/j3x3g" name="ReQoRB/android_kernel_samsung_j3x3g" revision="cm-14.1" />
+
+  <!-- Updated Prebuilt Chromium WebView -->
+  <remove-project name="LineageOS/android_external_chromium-webview_prebuilt_arm" />
+  <project path="external/chromium-webview/prebuilt/arm" name="ReQoRB/android_external_chromium-webview_prebuilt_arm" revision="cm-14.1" clone-depth="1" />
+</manifest>

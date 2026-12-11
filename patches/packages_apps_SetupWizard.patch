@@ -1,0 +1,33 @@
+diff --git a/res/xml/timezones.xml b/res/xml/timezones.xml
+index 895de13..bea89e7 100644
+--- a/res/xml/timezones.xml
++++ b/res/xml/timezones.xml
+@@ -52,7 +52,8 @@
+     <timezone id="Africa/Windhoek">Windhoek</timezone>
+     <timezone id="Africa/Brazzaville">W. Africa Time</timezone>
+     <timezone id="Asia/Amman">Amman, Jordan</timezone>
+-    <timezone id="Europe/Athens">Athens, Istanbul</timezone>
++    <timezone id="Europe/Athens">Athens</timezone>
++    <timezone id="Europe/Istanbul">Istanbul</timezone>
+     <timezone id="Asia/Beirut">Beirut, Lebanon</timezone>
+     <timezone id="Africa/Cairo">Cairo</timezone>
+     <timezone id="Europe/Helsinki">Helsinki</timezone>
+diff --git a/src/com/cyanogenmod/setupwizard/DateTimeActivity.java b/src/com/cyanogenmod/setupwizard/DateTimeActivity.java
+index c9f65b4..954a8cd 100644
+--- a/src/com/cyanogenmod/setupwizard/DateTimeActivity.java
++++ b/src/com/cyanogenmod/setupwizard/DateTimeActivity.java
+@@ -115,9 +115,14 @@ public class DateTimeActivity extends BaseSetupWizardActivity implements
+                 if (tzIndex != -1) {
+                     spinner.setSelection(tzIndex);
+                 }
++                final boolean[] ignoreInitialUnmatched = { tzIndex == -1 }; // REQO_V43_TZ_GUARD
+                 spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                     @Override
+                     public void onItemSelected(AdapterView<?> adapterView, View view, int position, long id) {
++                        if (ignoreInitialUnmatched[0]) {
++                            ignoreInitialUnmatched[0] = false;
++                            return;
++                        }
+                         final Map<?, ?> map = (Map<?, ?>) adapterView.getItemAtPosition(position);
+                         final String tzId = (String) map.get(KEY_ID);
+                         if (mCurrentTimeZone != null && !mCurrentTimeZone.getID().equals(tzId)) {

@@ -1,0 +1,57 @@
+diff --git a/res/values/cm_strings.xml b/res/values/cm_strings.xml
+index 0dd77d2..2603e59 100644
+--- a/res/values/cm_strings.xml
++++ b/res/values/cm_strings.xml
+@@ -46,6 +46,10 @@
+     <string name="mod_version">LineageOS version</string>
+     <string name="mod_version_default">Unknown</string>
+ 
++    <!-- About phone screen, Device maintainer -->
++    <string name="device_maintainer" translatable="false">Device Maintainer</string>
++    <string name="device_maintainer_default" translatable="false">ReQo</string>
++
+     <!-- About phone screen, Device model -->
+     <string name="device_model">Device model</string>
+     <!-- About phone screen, Device name -->
+diff --git a/res/xml/device_info_settings.xml b/res/xml/device_info_settings.xml
+index d59486c..e83edec 100644
+--- a/res/xml/device_info_settings.xml
++++ b/res/xml/device_info_settings.xml
+@@ -118,6 +118,17 @@
+                 android:title="@string/mod_version"
+                 android:summary="@string/mod_version_default" />
+ 
++        <!-- Device maintainer -->
++        <com.android.settings.DividerPreference
++                android:key="device_maintainer"
++                android:enabled="false"
++                android:selectable="false"
++                android:shouldDisableView="false"
++                android:title="@string/device_maintainer"
++                android:summary="@string/device_maintainer_default"
++                settings:allowDividerAbove="true"
++                settings:allowDividerBelow="true" />
++
+         <!-- CyanogenMod API Version -->
+         <com.android.settings.DividerPreference
+                 android:key="mod_api_level"
+diff --git a/src/com/android/settings/DeviceInfoSettings.java b/src/com/android/settings/DeviceInfoSettings.java
+index d8394dd..36bf62d 100644
+--- a/src/com/android/settings/DeviceInfoSettings.java
++++ b/src/com/android/settings/DeviceInfoSettings.java
+@@ -83,6 +83,7 @@ public class DeviceInfoSettings extends SettingsPreferenceFragment implements In
+     private static final String KEY_MOD_VERSION = "mod_version";
+     private static final String KEY_MOD_BUILD_DATE = "build_date";
+     private static final String KEY_MOD_API_LEVEL = "mod_api_level";
++    private static final String KEY_DEVICE_MAINTAINER = "device_maintainer";
+ 
+     static final int TAPS_TO_BE_A_DEVELOPER = 7;
+ 
+@@ -152,6 +153,7 @@ public class DeviceInfoSettings extends SettingsPreferenceFragment implements In
+         setValueSummary(KEY_MOD_BUILD_DATE, "ro.build.date");
+         setExplicitValueSummary(KEY_MOD_API_LEVEL, constructApiLevelString());
+         findPreference(KEY_MOD_API_LEVEL).setEnabled(true);
++        setValueSummary(KEY_DEVICE_MAINTAINER, "ro.lineage.maintainer");
+ 
+         if (!SELinux.isSELinuxEnabled()) {
+             String status = getResources().getString(R.string.selinux_status_disabled);

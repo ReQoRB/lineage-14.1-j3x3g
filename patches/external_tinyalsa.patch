@@ -1,0 +1,78 @@
+diff --git a/include/tinyalsa/asoundlib.h b/include/tinyalsa/asoundlib.h
+index b789573..acaf635 100644
+--- a/include/tinyalsa/asoundlib.h
++++ b/include/tinyalsa/asoundlib.h
+@@ -257,6 +257,10 @@ int pcm_get_poll_fd(struct pcm *pcm);
+  */
+ int pcm_set_avail_min(struct pcm *pcm, int avail_min);
+ 
++/* SPRD: add this function to support changing samplerate @{ */
++int pcm_set_samplerate(struct pcm *pcm, unsigned int flags, struct pcm_config *config, unsigned short samplerate);
++/* @} */
++
+ /*
+  * MIXER API
+  */
+@@ -310,3 +314,5 @@ int mixer_ctl_get_range_max(struct mixer_ctl *ctl);
+ #endif
+ 
+ #endif
++
++int pcm_set_samplerate(struct pcm *pcm, unsigned int flags, struct pcm_config *config, unsigned short samplerate);
+diff --git a/pcm.c b/pcm.c
+index 612d068..d7cb830 100644
+--- a/pcm.c
++++ b/pcm.c
+@@ -1312,3 +1312,52 @@ int pcm_ioctl(struct pcm *pcm, int request, ...)
+ 
+     return ioctl(pcm->fd, request, arg);
+ }
++
++
++int pcm_set_samplerate(struct pcm *pcm, unsigned int flags, struct pcm_config *config, unsigned short samplerate)
++{
++    struct snd_pcm_hw_params params;
++
++    if (!pcm || pcm->fd < 0 || !config) {
++        return -1;
++    }
++
++    config->rate = samplerate;
++    pcm->config.rate = samplerate;
++
++    param_init(&params);
++    param_set_mask(&params, SNDRV_PCM_HW_PARAM_FORMAT,
++                   pcm_format_to_alsa(config->format));
++    param_set_mask(&params, SNDRV_PCM_HW_PARAM_SUBFORMAT,
++                   SNDRV_PCM_SUBFORMAT_STD);
++    param_set_min(&params, SNDRV_PCM_HW_PARAM_PERIOD_SIZE, config->period_size);
++    param_set_int(&params, SNDRV_PCM_HW_PARAM_SAMPLE_BITS,
++                  pcm_format_to_bits(config->format));
++    param_set_int(&params, SNDRV_PCM_HW_PARAM_FRAME_BITS,
++                  pcm_format_to_bits(config->format) * config->channels);
++    param_set_int(&params, SNDRV_PCM_HW_PARAM_CHANNELS,
++                  config->channels);
++    param_set_int(&params, SNDRV_PCM_HW_PARAM_PERIODS, config->period_count);
++    param_set_int(&params, SNDRV_PCM_HW_PARAM_RATE, samplerate);
++
++    if (flags & PCM_NOIRQ) {
++        if (!(flags & PCM_MMAP)) {
++            return oops(pcm, -EINVAL, "noirq only currently supported with mmap()");
++        }
++        params.flags |= SNDRV_PCM_HW_PARAMS_NO_PERIOD_WAKEUP;
++    }
++
++    if (flags & PCM_MMAP) {
++        param_set_mask(&params, SNDRV_PCM_HW_PARAM_ACCESS,
++                       SNDRV_PCM_ACCESS_MMAP_INTERLEAVED);
++    } else {
++        param_set_mask(&params, SNDRV_PCM_HW_PARAM_ACCESS,
++                       SNDRV_PCM_ACCESS_RW_INTERLEAVED);
++    }
++
++    if (ioctl(pcm->fd, SNDRV_PCM_IOCTL_HW_PARAMS, &params)) {
++        return oops(pcm, errno, "cannot set hw params in pcm_set_samplerate");
++    }
++
++    return 0;
++}
