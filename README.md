@@ -19,7 +19,7 @@
 | **Device** | Samsung Galaxy J3 (2016) (`SM-J320H`) |
 | **Codename** | `j3x3g` |
 | **Platform** | Spreadtrum SharkLS (`sprd`) |
-| **LineageOS Branch** | `cm-14.1` (Android 7.1.2) |
+| **LineageOS Version** | `cm-14.1` (Android 7.1.2) |
 | **Kernel Version** | Linux `3.10.65` (GPLv2) |
 | **SELinux Status** | Enforcing |
 
