@@ -25,7 +25,7 @@
 
 ---
 
-### Source Repositories (`lineage-14.1`)
+### Source Repositories (`cm-14.1`)
 
 | Component | Repository | Description |
 | :--- | :--- | :--- |
