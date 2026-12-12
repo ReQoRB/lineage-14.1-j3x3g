@@ -46,4 +46,3 @@ index 60820c2..ffad916 100644
 +#endif
  
    assert(HCI_READ_ENCR_KEY_SIZE_SUPPORTED(supported_commands));
- 

@@ -18,3 +18,4 @@ system/bt|system_bt.patch
 system/core|system_core.patch
 system/media|system_media.patch
 vendor/cmsdk|vendor_cmsdk.patch
+vendor/cm|vendor_cm.patch

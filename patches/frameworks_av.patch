@@ -111,14 +111,14 @@ index a11494d..c051e74 100644
      mBaseOutputFormat = outputFormat;
      // trigger a kWhatOutputFormatChanged msg on first buffer
 diff --git a/media/libstagefright/Android.mk b/media/libstagefright/Android.mk
-index e708f68..02cffe7 100644
+index e708f68..d9764d5 100644
 --- a/media/libstagefright/Android.mk
 +++ b/media/libstagefright/Android.mk
 @@ -161,6 +161,11 @@ LOCAL_CFLAGS += -DCAMCORDER_GRALLOC_SOURCE
  endif
  endif
  
-+# REQO v41: Enable CAMCORDER_GRALLOC_SOURCE without -DNO_CAMERA_SERVER
++# Enable CAMCORDER_GRALLOC_SOURCE without -DNO_CAMERA_SERVER
 +ifeq ($(BOARD_USE_CAMCORDER_GRALLOC_SOURCE),true)
 +LOCAL_CFLAGS += -DCAMCORDER_GRALLOC_SOURCE
 +endif
@@ -193,14 +193,14 @@ index f00b8b7..9b7285a 100644
          ALOGW("configure returned error %d (%s)", err, asString(err));
          decoder->release();
 diff --git a/media/libstagefright/omx/Android.mk b/media/libstagefright/omx/Android.mk
-index 1b0e996..ba24cff 100644
+index 1b0e996..32420c3 100644
 --- a/media/libstagefright/omx/Android.mk
 +++ b/media/libstagefright/omx/Android.mk
 @@ -56,6 +56,11 @@ LOCAL_CFLAGS += -DCAMCORDER_GRALLOC_SOURCE
  endif
  endif
  
-+# REQO v41: Enable CAMCORDER_GRALLOC_SOURCE without -DNO_CAMERA_SERVER
++# Enable CAMCORDER_GRALLOC_SOURCE without -DNO_CAMERA_SERVER
 +ifeq ($(BOARD_USE_CAMCORDER_GRALLOC_SOURCE),true)
 +LOCAL_CFLAGS += -DCAMCORDER_GRALLOC_SOURCE
 +endif
