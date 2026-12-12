@@ -44,21 +44,22 @@
 #### 1. Initialize LineageOS Source
 ```bash
 mkdir -p ~/lineage && cd ~/lineage
-repo init -u [https://github.com/LineageOS/android.git](https://github.com/LineageOS/android.git) -b cm-14.1 --git-lfs
+repo init -u https://github.com/LineageOS/android.git -b cm-14.1 --git-lfs
 ```
 
 #### 2. Configure Local Manifest & Sync Repositories
 ```bash
 mkdir -p .repo/local_manifests
-curl -fsSL [https://raw.githubusercontent.com/ReQoRB/lineage-14.1-j3x3g/main/local_manifests/j3x3g.xml](https://raw.githubusercontent.com/ReQoRB/lineage-14.1-j3x3g/main/local_manifests/j3x3g.xml) \
+curl -fsSL https://raw.githubusercontent.com/ReQoRB/lineage-14.1-j3x3g/main/local_manifests/j3x3g.xml \
   -o .repo/local_manifests/j3x3g.xml
 repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
 ```
 
 #### 3. Apply Required Source Patches
 ```bash
-git clone [https://github.com/ReQoRB/lineage-14.1-j3x3g.git](https://github.com/ReQoRB/lineage-14.1-j3x3g.git) /tmp/lineage-14.1-j3x3g
-/tmp/lineage-14.1-j3x3g/apply-patches.sh "$PWD"
+rm -rf /tmp/lineage-14.1-j3x3g
+git clone https://github.com/ReQoRB/lineage-14.1-j3x3g.git /tmp/lineage-14.1-j3x3g
+bash /tmp/lineage-14.1-j3x3g/apply-patches.sh "$PWD"
 ```
 
 #### 4. Start the Build
@@ -67,5 +68,3 @@ source build/envsetup.sh
 lunch lineage_j3x3g-userdebug
 mka bacon
 ```
-
----
