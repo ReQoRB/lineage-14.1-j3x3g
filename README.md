@@ -57,7 +57,6 @@ repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
 
 #### 3. Apply Required Source Patches
 ```bash
-rm -rf /tmp/lineage-14.1-j3x3g
 git clone https://github.com/ReQoRB/lineage-14.1-j3x3g.git /tmp/lineage-14.1-j3x3g
 bash /tmp/lineage-14.1-j3x3g/apply-patches.sh "$PWD"
 ```
