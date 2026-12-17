@@ -15,12 +15,12 @@
 
 | Component | Repository | Description |
 | :--- | :--- | :--- |
-| **Kernel Source (GPLv2)** | [ReQoRB/android_kernel_samsung_j3x3g](https://github.com/ReQoRB/android_kernel_samsung_j3x3g) | Linux 3.10.65 kernel source for `j3x3g` |
-| **Device Tree** | [ReQoRB/android_device_samsung_j3x3g](https://github.com/ReQoRB/android_device_samsung_j3x3g) | Device-specific configuration (`SM-J320H`) |
-| **Common Device Tree** | [ReQoRB/android_device_samsung_sharkls-common](https://github.com/ReQoRB/android_device_samsung_sharkls-common) | Shared Spreadtrum SharkLS platform tree |
-| **Vendor Blobs** | [ReQoRB/android_vendor_samsung_j3x3g](https://github.com/ReQoRB/android_vendor_samsung_j3x3g) | Proprietary device binaries (`SM-J320H`) |
-| **Common Vendor Blobs** | [djeman/android_vendor_samsung_common](https://github.com/djeman/android_vendor_samsung_common) | Shared Samsung proprietary vendor files |
-| **Spreadtrum HALs & Modules** | [ReQoRB/android_vendor_sprd](https://github.com/ReQoRB/android_vendor_sprd) | Spreadtrum hardware abstraction layers |
+| **Kernel Source (GPLv2)** | [ReQoRB/android_kernel_samsung_j3x3g](https://github.com/ReQoRB/android_kernel_samsung_j3x3g/tree/cm-14.1) | Linux 3.10.65 kernel source for `j3x3g` |
+| **Device Tree** | [ReQoRB/android_device_samsung_j3x3g](https://github.com/ReQoRB/android_device_samsung_j3x3g/tree/cm-14.1) | Device-specific configuration (`SM-J320H`) |
+| **Common Device Tree** | [ReQoRB/android_device_samsung_sharkls-common](https://github.com/ReQoRB/android_device_samsung_sharkls-common/tree/cm-14.1) | Shared Spreadtrum SharkLS platform tree |
+| **Vendor Blobs** | [ReQoRB/android_vendor_samsung_j3x3g](https://github.com/ReQoRB/android_vendor_samsung_j3x3g/tree/cm-14.1) | Proprietary device binaries (`SM-J320H`) |
+| **Common Vendor Blobs** | [djeman/android_vendor_samsung_common](https://github.com/djeman/android_vendor_samsung_common/tree/cm-14.1) | Shared Samsung proprietary vendor files |
+| **Spreadtrum HALs & Modules** | [ReQoRB/android_vendor_sprd](https://github.com/ReQoRB/android_vendor_sprd/tree/cm-14.1) | Spreadtrum hardware abstraction layers |
 | **Manifest & Patches** | [local_manifests/j3x3g.xml](local_manifests/j3x3g.xml) • [patches/](patches) • [apply-patches.sh](apply-patches.sh) | Local manifest and required source patches |
 
 ---
